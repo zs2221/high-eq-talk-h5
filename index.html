@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>会说好话</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <!-- 标题 -->
+    <div class="header">
+      <h1>会说好话</h1>
+      <p class="subtitle">高情商对话助手</p>
+    </div>
+
+    <!-- 选择对方身份 -->
+    <div class="section">
+      <div class="section-title">对方身份</div>
+      <div class="identity-list">
+        <div 
+          v-for="item in identityOptions"
+          :key="item.value"
+          :class="['identity-item', { active: selectedIdentity === item.value }]"
+          @click="selectIdentity(item.value)"
+        >
+          {{ item.label }}
+        </div>
+      </div>
+    </div>
+
+    <!-- 语气选择 -->
+    <div class="section">
+      <div class="section-title">语气选择</div>
+      <div class="identity-list">
+        <div 
+          v-for="item in sceneOptions"
+          :key="item.value"
+          :class="['identity-item', { active: selectedScene === item.value }]"
+          @click="selectScene(item.value)"
+        >
+          {{ item.label }}
+        </div>
+      </div>
+    </div>
+
+    <!-- 输入对方的话 -->
+    <div class="section">
+      <div class="section-title">对方的话</div>
+      <textarea 
+        class="textarea" 
+        placeholder="请输入对方说的话..." 
+        v-model="otherWords"
+        @input="checkCanGenerate"
+      ></textarea>
+    </div>
+
+    <!-- 选择回复字数 -->
+    <div class="section">
+      <div class="section-title">回复字数</div>
+      <div class="word-count-options">
+        <div 
+          v-for="item in wordCountOptions"
+          :key="item.value"
+          :class="['word-count-item', { active: selectedWordCount === item.value }]"
+          @click="selectWordCount(item.value)"
+        >
+          {{ item.label }}
+        </div>
+      </div>
+    </div>
+
+    <!-- 生成回复按钮 -->
+    <button 
+      class="btn"
+      @click="generateReply"
+    >
+      我要说……
+    </button>
+
+    <!-- 回复结果弹窗 -->
+    <div class="modal" v-if="showModal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <div class="modal-title">我要说：</div>
+          <div class="modal-close" @click="closeModal">×</div>
+        </div>
+        <div class="modal-body">
+          <span>{{ replyResult }}</span>
+        </div>
+        <div class="modal-footer">
+          <button class="modal-btn cancel" @click="closeModal">关闭</button>
+          <button class="modal-btn confirm" @click="copyReply">复制</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 加载遮罩 -->
+    <div class="loading-mask" v-if="loading">
+      <div class="loading-content">
+        <div class="loading-spinner"></div>
+        <span>{{ loadingText }}</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/vue@2.6.14/dist/vue.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
